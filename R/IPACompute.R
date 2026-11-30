@@ -21,9 +21,9 @@ IPACompute <- function(brier.results,
                        alpha) {
     Brier = model = IF.IPA = Brier.Null = IF.Brier = IF.Brier.Null = . = lower = se = upper = times =  NULL
     score <- brier.results$score
-    # FIXME: this is silly but necessary
+    # IBS belongs to the Brier output, not the pointwise IPA summary.
     if ("IBS" %in% names(score)){
-        score[["IBS"]] <- NULL
+        set(score, j = "IBS", value = NULL)
     }
     # Calculate IPA point estimate
     if (response.type == "binary") {
